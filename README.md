@@ -22,17 +22,35 @@ Compiles the 22-bit fixed-point `1/sqrt(x)` phasing oracle over all `3,133,452` 
 5. **Exact Non-Cyclic Zero-Top Barrel Shifts (`_cshift_left_zero_top`):** Uses minimal CSWAP count across active bits only for both normalization and denormalization.
 6. **Fractional Guard Bit (`G=1` at `FP=27`) + Unused LSB Trimming (`a1_drop`, `a2_drop`):** Suppresses row-by-row truncation noise without extra Z_POW rotations.
 
-## Benchmark II (`dqi`): GF(2^12) Reed-Solomon Primitives
+## Benchmark II (`dqi`): Reversible Reed-Solomon `RS(4095, 4025)` over `GF(2^12)` (`t=15`)
 
-`dqi_gf2_blocks.py` provides verified reversible finite-field building blocks over `GF(2^12)` (`0x1053`, standard for `RS(4095, 4025)`, `t=15`):
+- **`dqi_gf2_blocks.py`:** Verified `GF(2^12)` (`0x1053`) zero-ancilla discrepancy dot product (`32/32` exact, `Q=108, Toff=252` for 4 terms) and zero-Toffoli degree-15 Chien-Search Horner evaluator (`32/32` exact, `Q=204, Toff=0`).
+- **`dqi_rs_decoder.py`:** Verified end-to-end reversible `RS(15, 11)` decoder (`64/64` 0/1/2-error vectors exact, `Q=40, Toff=89` using `0`-Toffoli `GF(2^m)` linear squaring).
+- **`dqi_ribm_full.py` & `dqi_ribm_v2.py`:** Complete competition-scale reversible Sarwate-Shanbhag Reformulated Inversionless Berlekamp-Massey (`riBM`) decoder for `RS(4095, 4025)` over `GF(2^12)` (`t=15, 2t=30`, outputting both `Omega[0..14]` and `Lambda[0..15]` with zero `GF(2^12)` inversions and zero dirty ancillas, verified 200/200 classically and 16/16 on `km.Simulator`):
 
-- **Zero-Ancilla Discrepancy Dot Product (`build_gf2_dot_product`):** Verified 32/32 exact on `km.Simulator` (`Q=108, Toff=252` for 4 terms).
-- **Zero-Toffoli Degree-15 Chien-Search Horner Evaluator (`build_chien_horner_eval`):** Verified 32/32 exact on `km.Simulator` (`Q=204, Toff=0`).
+| Implementation (`RS(4095, 4025)`, `t=15`) | Qubits (`Q`) | Toffoli-like | Cost (`Q * Toff`) | Reduction vs v1 |
+|---|---:|---:|---:|---:|
+| `riBM v1` (naive state copies) | 35,615 | 376,170 | 13,397,294,550 | 1.00x |
+| **`riBM v2` (in-place CSWAP + reachability pruning)** | **15,953** | **313,740** | **5,005,094,220** | **2.68x lower cost** |
+| **`riBM v2` pebbled (`seg=15`, balanced)** | **10,953** | **470,391** | **5,152,192,623** | **3.25x fewer qubits** |
+| **`riBM v2` pebbled (`seg=6`, min-qubit)** | **9,292** | **572,550** | **5,320,134,600** | **3.83x fewer qubits** |
+
+## Benchmark III (`dfthcsos`): Select-Swap QROAM Givens-Angle Loader
+
+`dfthcsos_qroam.py` implements auto-tuned Select-Swap QROAM (Low/Kliuchnikov/Schaeffer 2018) with constant-bit pruning and clean measurement-based uncomputation for loading `N` multi-bit Givens-rotation angles (`N=4,096, W=16` benchmark verified 64/64 exact on `km.Simulator`, `0` dirty ancillas):
+
+| `lam` (`2^log_lam`) | Qubits (`Q`) | Toffoli-like | Cost (`Q * Toff`) | Improvement |
+|---:|---:|---:|---:|---:|
+| 1 (plain QROM) | 40 | 8,188 | 327,520 | 1.00x |
+| 2 | 53 | 2,162 | 114,586 | 2.86x |
+| **4 (optimal)** | **80** | **1,162** | **92,960** | **3.52x lower cost / 7.05x fewer Toffolis** |
+| 8 | 135 | 747 | 100,845 | 3.25x |
 
 ## Usage
 
 ```bash
 python invsqrt_compiler.py --mode best --shots 256 --export invsqrt_best.km
 python invsqrt_compiler.py --mode compact --shots 256 --export invsqrt_compact.km
-python dqi_gf2_blocks.py
+python dqi_ribm_v2.py
+python dfthcsos_qroam.py
 ```
