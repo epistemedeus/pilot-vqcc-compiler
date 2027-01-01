@@ -1,0 +1,249 @@
+{
+  "kickmix_package_version": "1.0.0 (PyPI cp312 wheel; km.__version__=0.1)",
+  "qualtran_commit": "f559b12",
+  "pilot_vqcc_baseline_commit": "5510ff9",
+  "tracks": {
+    "invsqrt": {
+      "google_ref_cost": 2076774.23,
+      "v1_best": {
+        "qubits": 102,
+        "toffoli_like": 2026,
+        "z_pow_l4_plus": 34,
+        "t_equiv": 2258.13,
+        "cost": 230329.26,
+        "improvement_vs_ref": 9.0165,
+        "all_3133452_worst_ratio": 0.9266
+      },
+      "v1_compact": {
+        "qubits": 97,
+        "toffoli_like": 2183,
+        "z_pow_l4_plus": 34,
+        "t_equiv": 2415.13,
+        "cost": 234267.61,
+        "improvement_vs_ref": 8.865,
+        "all_3133452_worst_ratio": 0.94083
+      },
+      "v2_best": {
+        "mode": "best",
+        "qubits": 96,
+        "toffoli_like": 1987,
+        "t_gates": 1,
+        "z_pow_l4_plus": 33,
+        "t_equiv": 2212.31,
+        "cost": 212381.76,
+        "improvement_vs_ref": 9.7785,
+        "all_3133452_worst_ratio": 0.99235,
+        "worst_x": 1056765,
+        "dims": [
+          26,
+          18,
+          8,
+          18,
+          11,
+          2
+        ]
+      },
+      "v2_compact": {
+        "mode": "compact",
+        "qubits": 90,
+        "toffoli_like": 2208,
+        "t_gates": 1,
+        "z_pow_l4_plus": 33,
+        "t_equiv": 2433.31,
+        "cost": 218997.9,
+        "improvement_vs_ref": 9.4831,
+        "all_3133452_worst_ratio": 0.97565,
+        "worst_x": 1281027,
+        "dims": [
+          26,
+          16,
+          6,
+          17,
+          8,
+          2
+        ]
+      },
+      "v2_high_margin": {
+        "mode": "high_margin",
+        "qubits": 96,
+        "toffoli_like": 1995,
+        "t_gates": 1,
+        "z_pow_l4_plus": 34,
+        "t_equiv": 2227.13,
+        "cost": 213804.48,
+        "improvement_vs_ref": 9.7134,
+        "all_3133452_worst_ratio": 0.96003,
+        "worst_x": 1056766,
+        "dims": [
+          27,
+          18,
+          8,
+          19,
+          11,
+          1
+        ]
+      },
+      "lift_vs_v1_best": 1.0845
+    },
+    "dqi": {
+      "v1_baseline": {
+        "qubits": 35615,
+        "toffoli_like": 376170,
+        "cost": 13397294550
+      },
+      "v2_inplace_no_pebble": {
+        "qubits": 15953,
+        "toffoli_like": 313740,
+        "cost": 5005094220
+      },
+      "v2_pebbled_seg6": {
+        "qubits": 9292,
+        "toffoli_like": 572550,
+        "cost": 5320134600
+      },
+      "v3_no_pebble_ablation": {
+        "qubits": 15951,
+        "toffoli_like": 122135,
+        "cost": 1948175385
+      },
+      "v3_inplace_invertible": {
+        "label": "v3 Zero-History In-Place Invertible",
+        "qubits": 1816,
+        "toffoli_like": 229170,
+        "cost": 416172720,
+        "vs_v2": 12.0265,
+        "vs_v1": 32.1917
+      },
+      "lift_vs_v2": 12.0265,
+      "lift_vs_v1": 32.1917
+    },
+    "dfthcsos": {
+      "v1_baselines": {
+        "random_full16": {
+          "plain_qrom": {
+            "qubits": 40,
+            "toffoli_like": 8188,
+            "cost": 327520
+          },
+          "v1_cycle_lam4": {
+            "qubits": 86,
+            "toffoli_like": 1174,
+            "cost": 100964
+          },
+          "v1_persistent_lam4": {
+            "qubits": 102,
+            "toffoli_like": 1174,
+            "cost": 119748
+          }
+        },
+        "v1_exact": {
+          "plain_qrom": {
+            "qubits": 40,
+            "toffoli_like": 8188,
+            "cost": 327520
+          },
+          "v1_cycle_lam4": {
+            "qubits": 80,
+            "toffoli_like": 1162,
+            "cost": 92960
+          },
+          "v1_persistent_lam4": {
+            "qubits": 94,
+            "toffoli_like": 1162,
+            "cost": 109228
+          }
+        },
+        "structured_df_givens": {
+          "plain_qrom": {
+            "qubits": 40,
+            "toffoli_like": 8188,
+            "cost": 327520
+          },
+          "v1_cycle_lam4": {
+            "qubits": 83,
+            "toffoli_like": 1168,
+            "cost": 96944
+          },
+          "v1_persistent_lam4": {
+            "qubits": 98,
+            "toffoli_like": 1168,
+            "cost": 114464
+          }
+        }
+      },
+      "v2_results": {
+        "random_full16": {
+          "v2_cycle_lam1": {
+            "qubits": 39,
+            "toffoli_like": 4608,
+            "cost": 179712,
+            "w_eff": 16
+          },
+          "v2_cycle_lam4": {
+            "qubits": 85,
+            "toffoli_like": 1174,
+            "cost": 99790,
+            "w_eff": 16
+          },
+          "v2_persistent_lam4": {
+            "qubits": 85,
+            "toffoli_like": 1222,
+            "cost": 103870,
+            "w_eff": 16
+          }
+        },
+        "v1_exact": {
+          "v2_cycle_lam1": {
+            "qubits": 37,
+            "toffoli_like": 4608,
+            "cost": 170496,
+            "w_eff": 14
+          },
+          "v2_cycle_lam4": {
+            "qubits": 77,
+            "toffoli_like": 1162,
+            "cost": 89474,
+            "w_eff": 14
+          },
+          "v2_persistent_lam4": {
+            "qubits": 77,
+            "toffoli_like": 1216,
+            "cost": 93632,
+            "w_eff": 14
+          }
+        },
+        "structured_df_givens": {
+          "v2_cycle_lam1": {
+            "qubits": 35,
+            "toffoli_like": 1604,
+            "cost": 56140,
+            "w_eff": 13
+          },
+          "v2_cycle_lam4": {
+            "qubits": 72,
+            "toffoli_like": 565,
+            "cost": 40680,
+            "w_eff": 13
+          },
+          "v2_persistent_lam4": {
+            "qubits": 72,
+            "toffoli_like": 574,
+            "cost": 41328,
+            "w_eff": 13
+          }
+        }
+      },
+      "lift_v1exact_cycle": 1.039,
+      "lift_v1exact_persistent": 1.1666,
+      "lift_random_persistent": 1.1529,
+      "lift_structured_cycle": 2.3831
+    }
+  },
+  "geometric_mean_summary": {
+    "lift_over_prior_best_v1_exact_cycle": 2.3841,
+    "lift_over_prior_best_v1_exact_persistent": 2.478,
+    "lift_over_prior_best_structured_df": 3.1442,
+    "composite_vs_initial_baselines_v1exact": 10.4838,
+    "composite_vs_initial_baselines_structured": 13.634
+  }
+}

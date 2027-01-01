@@ -2,7 +2,7 @@
 
 Verifiable quantum circuit compiler and GF(2^12) Reed-Solomon building blocks built on Google Quantum AI's `kickmix` (Qualtran) framework for the Verifiable Quantum Circuit Compilation (VQCC) benchmarks.
 
-## Benchmark I (`invsqrt`): 9.017x Over Google Reference
+## Benchmark I (`invsqrt`): 9.778x Over Google Reference (`v2`)
 
 Compiles the 22-bit fixed-point `1/sqrt(x)` phasing oracle over all `3,133,452` inputs `x in [1, 3,133,452]` within exact relative error tolerance `2^-24 / sqrt(x)`, verified both analytically across all 3,133,452 inputs and on Google's C++20 `kickmix.Simulator` (0 input corruption, 0 dirty ancillas, 0 phase-flip errors).
 
@@ -10,8 +10,11 @@ Compiles the 22-bit fixed-point `1/sqrt(x)` phasing oracle over all `3,133,452` 
 |---|---:|---:|---:|---:|---:|---:|
 | Google Reference | 260 | 7,735 | ~38 | 2,076,774 | 1.000x | < 1.000 |
 | Public `b0_a1` | 166 | 3,141 | ~35 | 562,141 | 3.694x | < 1.000 |
-| **`pilot-vqcc` (`best`)** | **102** | **2,026** | **34** | **230,329** | **9.017x** | **0.9266** |
-| **`pilot-vqcc` (`compact`)** | **97** | **2,183** | **34** | **234,268** | **8.865x** | **0.9408** |
+| `pilot-vqcc` v1 (`best`) | 102 | 2,026 | 34 | 230,329 | 9.017x | 0.9266 |
+| `pilot-vqcc` v1 (`compact`) | 97 | 2,183 | 34 | 234,268 | 8.865x | 0.9408 |
+| **`pilot-vqcc` v2 (`best`)** | **96** | **1,987** | **33** | **212,382** | **9.778x** | **0.99235** |
+| **`pilot-vqcc` v2 (`compact`)** | **90** | **2,208** | **33** | **218,998** | **9.483x** | **0.97565** |
+| **`pilot-vqcc` v2 (`high_margin`)** | **96** | **1,995** | **34** | **213,804** | **9.713x** | **0.96003** |
 
 ### Key Techniques
 
@@ -28,12 +31,14 @@ Compiles the 22-bit fixed-point `1/sqrt(x)` phasing oracle over all `3,133,452` 
 - **`dqi_rs_decoder.py`:** Verified end-to-end reversible `RS(15, 11)` decoder (`64/64` 0/1/2-error vectors exact, `Q=40, Toff=89` using `0`-Toffoli `GF(2^m)` linear squaring).
 - **`dqi_ribm_full.py` & `dqi_ribm_v2.py`:** Complete competition-scale reversible Sarwate-Shanbhag Reformulated Inversionless Berlekamp-Massey (`riBM`) decoder for `RS(4095, 4025)` over `GF(2^12)` (`t=15, 2t=30`, outputting both `Omega[0..14]` and `Lambda[0..15]` with zero `GF(2^12)` inversions and zero dirty ancillas, verified 200/200 classically and 16/16 on `km.Simulator`):
 
-| Implementation (`RS(4095, 4025)`, `t=15`) | Qubits (`Q`) | Toffoli-like | Cost (`Q * Toff`) | Reduction vs v1 |
-|---|---:|---:|---:|---:|
-| `riBM v1` (naive state copies) | 35,615 | 376,170 | 13,397,294,550 | 1.00x |
-| **`riBM v2` (in-place CSWAP + reachability pruning)** | **15,953** | **313,740** | **5,005,094,220** | **2.68x lower cost** |
-| **`riBM v2` pebbled (`seg=15`, balanced)** | **10,953** | **470,391** | **5,152,192,623** | **3.25x fewer qubits** |
-| **`riBM v2` pebbled (`seg=6`, min-qubit)** | **9,292** | **572,550** | **5,320,134,600** | **3.83x fewer qubits** |
+| Implementation (`RS(4095, 4025)`, `t=15`) | Qubits (`Q`) | Toffoli-like | `Q * Toff` | `Q^2 * Toff` | Reduction vs v1 (`Q*T` / `Q^2*T`) |
+|---|---:|---:|---:|---:|---:|
+| `riBM v1` (naive state copies) | 35,615 | 376,170 | 13,397,294,550 | 4.77e14 | 1.00x / 1.00x |
+| `riBM v2` (in-place CSWAP + reachability pruning) | 15,953 | 313,740 | 5,005,094,220 | 7.98e13 | 2.68x / 5.98x |
+| `riBM v2` pebbled (`seg=6`, min-qubit) | 9,292 | 572,550 | 5,320,134,600 | 4.94e13 | 2.52x / 9.65x |
+| **`riBM v3` (Zero-History In-Place Invertible Tower `GF((2^3)^4)` Toom-4)** | **1,816** | **229,170** | **416,172,720** | **7.56e11** | **32.19x / 631.3x** |
+
+`dqi_gf2_tower.py` + `dqi_ribm_v3.py` achieve a 42-Toffoli 7-point Toom-4 multiplier over `GF((2^3)^4)` (with 0-Toffoli CNOT basis change from `GF(2^12)[0x1053]`, 156-Toffoli norm-to-`GF(2^3)` inversion, and 0-Toffoli HMR cleanup) plus algebraic zero-history invertibility exploiting `gamma_r != 0`, collapsing peak qubits from 15,953 -> 1,816 (verified 200/200 classically and 32/32 on `km.Simulator`).
 
 ## Benchmark III (`dfthcsos`): Select-Swap QROAM Givens-Angle Loader
 
@@ -41,16 +46,20 @@ Compiles the 22-bit fixed-point `1/sqrt(x)` phasing oracle over all `3,133,452` 
 
 | `lam` (`2^log_lam`) | Qubits (`Q`) | Toffoli-like | Cost (`Q * Toff`) | Improvement |
 |---:|---:|---:|---:|---:|
-| 1 (plain QROM) | 40 | 8,188 | 327,520 | 1.00x |
-| 2 | 53 | 2,162 | 114,586 | 2.86x |
-| **4 (optimal)** | **80** | **1,162** | **92,960** | **3.52x lower cost / 7.05x fewer Toffolis** |
-| 8 | 135 | 747 | 100,845 | 3.25x |
+| 1 (plain QROM v1) | 40 | 8,188 | 327,520 | 1.00x |
+| 4 (v1 `v1_exact` cycle) | 80 | 1,162 | 92,960 | 3.52x |
+| **4 (v2 `v1_exact` cycle)** | **77** | **1,162** | **89,474** | **3.66x vs plain QROM** |
+| **4 (v2 `v1_exact` persistent)** | **77** | **1,216** | **93,632** | **1.17x vs v1 persistent (109,228)** |
+| **4 (v2 `structured_df_givens` cycle)** | **72** | **565** | **40,680** | **8.05x vs plain QROM / 2.38x vs v1** |
+
+See [BENCHMARK-COMPARISON-REPORT.md](BENCHMARK-COMPARISON-REPORT.md) and [BUILD-FRICTION-AND-NEXT-RESEARCH-19.md](BUILD-FRICTION-AND-NEXT-RESEARCH-19.md) for full ablations and verification logs.
 
 ## Usage
 
 ```bash
-python invsqrt_compiler.py --mode best --shots 256 --export invsqrt_best.km
-python invsqrt_compiler.py --mode compact --shots 256 --export invsqrt_compact.km
-python dqi_ribm_v2.py
-python dfthcsos_qroam.py
+python invsqrt_v2.py --mode all --shots 512 --export-dir .
+python dqi_gf2_tower.py
+python dqi_ribm_v3.py
+python dfthcsos_qroam_v2.py
+pytest -v tests/test_vqcc_v2.py
 ```
