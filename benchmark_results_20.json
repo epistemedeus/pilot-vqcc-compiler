@@ -1,0 +1,204 @@
+{
+  "wave": "wave20-push2",
+  "kickmix_package_version": "1.0.0 (PyPI cp312 wheel; km.__version__=0.1)",
+  "baseline_repo": "pilot-vqcc-compiler (main, Build #19)",
+  "tracks": {
+    "invsqrt": {
+      "google_ref_cost": 2076774.23,
+      "v1_best": {
+        "qubits": 102,
+        "toffoli_like": 2026,
+        "z_pow_l4_plus": 34,
+        "t_equiv": 2258.13,
+        "cost": 230329.26,
+        "improvement_vs_ref": 9.0165,
+        "all_3133452_worst_ratio": 0.9266
+      },
+      "v2_best": {
+        "qubits": 96,
+        "toffoli_like": 1987,
+        "t_gates": 1,
+        "z_pow_l4_plus": 33,
+        "t_equiv": 2212.31,
+        "cost": 212381.76,
+        "improvement_vs_ref": 9.7785,
+        "all_3133452_worst_ratio": 0.99235,
+        "worst_x": 1056765
+      },
+      "v3_best": {
+        "mode": "best",
+        "qubits": 94,
+        "toffoli_like": 1931,
+        "t_gates": 1,
+        "z_pow_l4_plus": 33,
+        "t_equiv": 2156.31,
+        "cost": 202693.14,
+        "improvement_vs_ref": 10.2459,
+        "all_3133452_worst_ratio": 0.96587,
+        "worst_x": 1056319,
+        "dims": [26, 18, 8, 18, 11, 1],
+        "registers": ["x"],
+        "kmb_file": "invsqrt_v3_best.kmb",
+        "kmb_bytes": 230267,
+        "sim_shots": 1024,
+        "sim_max_ratio": 0.96587
+      },
+      "v3_compact": {
+        "mode": "compact",
+        "qubits": 93,
+        "toffoli_like": 1969,
+        "t_gates": 1,
+        "z_pow_l4_plus": 33,
+        "t_equiv": 2194.31,
+        "cost": 204070.83,
+        "improvement_vs_ref": 10.1767,
+        "all_3133452_worst_ratio": 0.96587,
+        "worst_x": 1056319,
+        "dims": [26, 18, 8, 18, 11, 1],
+        "registers": ["x"],
+        "sim_shots": 1024,
+        "sim_max_ratio": 0.96587
+      },
+      "v3_high_margin": {
+        "mode": "high_margin",
+        "qubits": 95,
+        "toffoli_like": 2011,
+        "t_gates": 1,
+        "z_pow_l4_plus": 34,
+        "t_equiv": 2243.13,
+        "cost": 213097.35,
+        "improvement_vs_ref": 9.7457,
+        "all_3133452_worst_ratio": 0.8904,
+        "worst_x": 1062496,
+        "dims": [27, 18, 8, 19, 11, 1],
+        "registers": ["x"],
+        "sim_shots": 1024,
+        "sim_max_ratio": 0.8904
+      },
+      "v3_compact63": {
+        "mode": "compact63",
+        "qubits": 63,
+        "toffoli_like": 3625,
+        "t_gates": 1,
+        "z_pow_l4_plus": 69,
+        "t_equiv": 4095.83,
+        "cost": 258037.29,
+        "improvement_vs_ref": 8.0483,
+        "all_3133452_worst_ratio": 0.84889,
+        "worst_x": 2981837,
+        "dims": [26, 17, 6, 18, 9, 1],
+        "registers": ["x"],
+        "kmb_file": "invsqrt_v3_compact63.kmb",
+        "kmb_bytes": 473297,
+        "sim_shots": 1024,
+        "sim_max_ratio": 0.84889
+      },
+      "lift_v3_best_vs_v2_best": 1.0478,
+      "lift_v3_best_vs_v1_best": 1.1363
+    },
+    "dqi": {
+      "code": "RS(4095, 4025) over GF(2^12) [0x1053], t=15",
+      "v1_baseline": {
+        "qubits": 35615,
+        "toffoli_like": 376170,
+        "z_pow_l3_plus": 0,
+        "cost_qt": 13397294550,
+        "cost_q2t": 477144645398250
+      },
+      "v2_inplace_no_pebble": {
+        "qubits": 15953,
+        "toffoli_like": 313740,
+        "z_pow_l3_plus": 0,
+        "cost_qt": 5005094220,
+        "cost_q2t": 79846268091660
+      },
+      "v3_inplace_invertible": {
+        "qubits": 1816,
+        "toffoli_like": 229170,
+        "z_pow_l3_plus": 0,
+        "cost_qt": 416172720,
+        "cost_q2t": 755769659520
+      },
+      "v4_tower_inv_138": {
+        "toffoli_like": 138,
+        "peak_ancillas": 45,
+        "persistent_scaffold_ancillas": 42,
+        "z_pow_l3_plus": 0,
+        "sim_shots": 64
+      },
+      "v4_split_sibm_full": {
+        "label": "v4 Split-SiBM (S -> Om, La)",
+        "qubits": 1563,
+        "toffoli_like": 169142,
+        "z_pow_l3_plus": 0,
+        "cost_qt": 264368946,
+        "cost_q2t": 413208662598,
+        "vs_v3_qt": 1.5742,
+        "vs_v3_q2t": 1.829,
+        "vs_v2_qt": 18.9322,
+        "vs_v2_q2t": 193.2347,
+        "vs_v1_qt": 50.6765,
+        "vs_v1_q2t": 1154.7305,
+        "sim_shots": 32
+      },
+      "v4_split_sibm_lam_only": {
+        "label": "v4 Split-SiBM (S -> La only)",
+        "qubits": 1563,
+        "toffoli_like": 164102,
+        "z_pow_l3_plus": 0,
+        "cost_qt": 256491426,
+        "cost_q2t": 400896098838,
+        "vs_v3_qt": 1.6226,
+        "vs_v3_q2t": 1.8852,
+        "vs_v2_qt": 19.5137,
+        "vs_v2_q2t": 199.1695,
+        "sim_shots": 32
+      },
+      "v4_inplace_lam_core": {
+        "label": "v4 In-Place Lam Core (0 copies)",
+        "qubits": 1384,
+        "toffoli_like": 166229,
+        "z_pow_l3_plus": 0,
+        "cost_qt": 230060936,
+        "cost_q2t": 318404335424,
+        "vs_v3_qt": 1.809,
+        "vs_v3_q2t": 2.3736,
+        "vs_v2_qt": 21.7555,
+        "vs_v2_q2t": 250.77,
+        "vs_v1_qt": 58.2337,
+        "vs_v1_q2t": 1498.5495,
+        "sim_shots": 32
+      },
+      "v4_inplace_om_lam_core": {
+        "label": "v4 In-Place Core (0 output copies)",
+        "qubits": 1576,
+        "toffoli_like": 232469,
+        "z_pow_l3_plus": 0,
+        "cost_qt": 366371144,
+        "cost_q2t": 577400922944,
+        "vs_v3_qt": 1.1359,
+        "vs_v3_q2t": 1.3089,
+        "vs_v2_qt": 13.6613,
+        "vs_v2_q2t": 138.2857,
+        "sim_shots": 32
+      },
+      "v4_chien_forney_standalone_pos1337": {
+        "pos": 1337,
+        "qubits": 494,
+        "ancillas": 110,
+        "toffoli_like": 203,
+        "z_pow_l3_plus": 0,
+        "sim_shots": 32
+      },
+      "v4_end_to_end_4pos_slice": {
+        "positions": [0, 42, 1337, 4094],
+        "qubits": 1671,
+        "toffoli_like": 233281,
+        "z_pow_l3_plus": 0,
+        "cost_qt": 389812551,
+        "cost_q2t": 651376772721,
+        "sim_shots": 16
+      }
+    }
+  }
+}
